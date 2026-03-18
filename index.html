@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GreenBasket — Fresh Indian Grocery, Delivered</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- GRAIN OVERLAY -->
+  <div class="grain"></div>
+
+  <!-- PROMO BANNER -->
+  <div class="promo-banner" id="promoBanner">
+    <div class="promo-scroll">
+      <span>🌾 Use <strong>FRESH10</strong> for 10% off your first order</span>
+      <span class="sep">✦</span>
+      <span>🚚 Free delivery on orders above ₹399</span>
+      <span class="sep">✦</span>
+      <span>🥬 Farm-fresh vegetables every morning</span>
+      <span class="sep">✦</span>
+      <span>🌶️ Use <strong>SPICE20</strong> for 20% off spices &amp; masalas</span>
+      <span class="sep">✦</span>
+      <span>🌾 Use <strong>FRESH10</strong> for 10% off your first order</span>
+      <span class="sep">✦</span>
+      <span>🚚 Free delivery on orders above ₹399</span>
+      <span class="sep">✦</span>
+      <span>🥬 Farm-fresh vegetables every morning</span>
+      <span class="sep">✦</span>
+      <span>🌶️ Use <strong>SPICE20</strong> for 20% off spices &amp; masalas</span>
+      <span class="sep">✦</span>
+    </div>
+    <button class="promo-close" id="promoClose">✕</button>
+  </div>
+
+  <!-- CART OVERLAY -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+
+  <!-- CART DRAWER -->
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-head">
+      <h3>🧺 Your Basket <span class="cart-badge" id="cartBadge">0</span></h3>
+      <button class="cart-close-btn" id="cartCloseBtn">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty" id="cartEmpty">
+        <div class="empty-basket">🧺</div>
+        <p>Your basket is empty</p>
+        <span>Add fresh items to get started!</span>
+      </div>
+    </div>
+    <div class="cart-foot" id="cartFoot" style="display:none">
+      <div class="promo-row">
+        <input type="text" id="promoInput" placeholder="Enter promo code…" />
+        <button id="promoApply">Apply</button>
+      </div>
+      <p class="promo-feedback" id="promoFeedback"></p>
+      <div class="price-row">
+        <span>Subtotal</span>
+        <strong id="cartTotal">₹0</strong>
+      </div>
+      <div class="discount-row" id="discountRow" style="display:none">
+        <span>Discount</span>
+        <strong class="disc-val" id="discountVal">−₹0</strong>
+      </div>
+      <div class="delivery-tag">🚚 Free delivery above ₹399</div>
+      <button class="btn-primary full-w">Proceed to Checkout →</button>
+      <button class="btn-ghost full-w" id="clearCartBtn">Clear Basket</button>
+    </div>
+  </aside>
+
+  <!-- SEARCH OVERLAY -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-modal">
+      <div class="search-field">
+        <span>🔍</span>
+        <input type="text" id="searchInput" placeholder="Search dal, atta, vegetables, spices…" autocomplete="off" />
+        <button id="searchClose">✕</button>
+      </div>
+      <div class="search-grid" id="searchGrid"></div>
+      <p class="search-hint" id="searchHint">Try: "Basmati", "Masoor Dal", "Turmeric", "Paneer"</p>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header id="header">
+    <nav class="nav container">
+      <a href="#" class="logo">
+        <div class="logo-leaf">🌿</div>
+        <span>Green<em>Basket</em></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#categories">Shop</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#deals">Deals</a></li>
+        <li><a href="#track">Track Order</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" id="searchBtn" aria-label="Search">🔍</button>
+        <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">
+          <span class="sun">☀️</span>
+          <span class="moon">🌙</span>
+        </button>
+        <button class="icon-btn cart-trigger" id="cartBtn" aria-label="Cart">
+          🧺
+          <span class="cart-count" id="cartCount"></span>
+        </button>
+        <a href="https://wa.me/919876543210" class="wa-nav-btn" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.548 4.103 1.509 5.826L0 24l6.335-1.487A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.808 9.808 0 01-5.001-1.368l-.36-.214-3.73.876.934-3.615-.235-.371A9.818 9.818 0 012.182 12C2.182 6.575 6.575 2.182 12 2.182S21.818 6.575 21.818 12 17.425 21.818 12 21.818z"/></svg>
+          WhatsApp
+        </a>
+        <button class="hamburger" id="hamburger"><span></span><span></span></button>
+      </div>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#categories">Shop</a>
+      <a href="#products">Products</a>
+      <a href="#deals">Deals</a>
+      <a href="#track">Track Order</a>
+      <a href="#reviews">Reviews</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="hero-bg-pattern"></div>
+    <div class="container hero-grid">
+      <div class="hero-text reveal-up">
+        <div class="hero-badge">
+          <span class="blink-dot"></span>
+          Now delivering in 2 hours · Guwahati &amp; nearby
+        </div>
+        <h1>Your <em>Desi</em> Grocery,<br>Fresh Every Day.</h1>
+        <p>From farm-fresh sabzi to premium masalas, whole dals to artisan pickles — everything your kitchen needs, delivered straight to your door.</p>
+        <div class="hero-search-bar">
+          <span>🔍</span>
+          <input type="text" id="heroSearch" placeholder="Search atta, dal, sabzi, masala…" autocomplete="off" />
+          <button class="btn-primary" id="heroSearchBtn">Search</button>
+        </div>
+        <div class="hero-tags">
+          <span onclick="triggerSearch('vegetables')">🥬 Sabzi</span>
+          <span onclick="triggerSearch('dal')">🫘 Dal</span>
+          <span onclick="triggerSearch('spices')">🌶️ Masala</span>
+          <span onclick="triggerSearch('rice')">🌾 Atta &amp; Rice</span>
+          <span onclick="triggerSearch('dairy')">🥛 Dairy</span>
+        </div>
+        <div class="hero-stats">
+          <div class="hstat"><strong>5,000+</strong><span>Happy Families</span></div>
+          <div class="hdiv"></div>
+          <div class="hstat"><strong>2 Hrs</strong><span>Fast Delivery</span></div>
+          <div class="hdiv"></div>
+          <div class="hstat"><strong>100%</strong><span>Fresh Produce</span></div>
+          <div class="hdiv"></div>
+          <div class="hstat"><strong>50+</strong><span>Local Farms</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-circle">
+          <div class="circle-ring r1"></div>
+          <div class="circle-ring r2"></div>
+          <div class="hero-emoji-main">🧺</div>
+        </div>
+        <div class="hv-float f1"><span>🍅</span><div><strong>Tomatoes</strong><small>₹30/kg · Farm Fresh</small></div></div>
+        <div class="hv-float f2"><span>🌾</span><div><strong>Basmati Rice</strong><small>₹120/kg · Dehradun</small></div></div>
+        <div class="hv-float f3"><span>🥛</span><div><strong>Amul Milk</strong><small>₹28/500ml · Daily</small></div></div>
+        <div class="hv-float f4"><span>🫘</span><div><strong>Masoor Dal</strong><small>₹90/kg · Whole</small></div></div>
+      </div>
+    </div>
+    <div class="marquee-strip">
+      <div class="marquee-inner">
+        <span>🥬 Fresh Vegetables</span><span>✦</span>
+        <span>🫘 Premium Dals</span><span>✦</span>
+        <span>🌶️ Authentic Masalas</span><span>✦</span>
+        <span>🌾 Organic Atta &amp; Rice</span><span>✦</span>
+        <span>🥛 Farm Dairy</span><span>✦</span>
+        <span>🥭 Seasonal Fruits</span><span>✦</span>
+        <span>🫙 Homemade Pickles</span><span>✦</span>
+        <span>🍪 Indian Snacks</span><span>✦</span>
+        <span>🥬 Fresh Vegetables</span><span>✦</span>
+        <span>🫘 Premium Dals</span><span>✦</span>
+        <span>🌶️ Authentic Masalas</span><span>✦</span>
+        <span>🌾 Organic Atta &amp; Rice</span><span>✦</span>
+        <span>🥛 Farm Dairy</span><span>✦</span>
+        <span>🥭 Seasonal Fruits</span><span>✦</span>
+        <span>🫙 Homemade Pickles</span><span>✦</span>
+        <span>🍪 Indian Snacks</span><span>✦</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section id="categories" class="section">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Everything you need</span>
+          <h2>Shop by <em>Category</em></h2>
+        </div>
+        <a href="#products" class="text-link">View All →</a>
+      </div>
+      <div class="cat-grid">
+        <div class="cat-card reveal" data-cat="vegetables" style="--cd:0s">
+          <div class="cat-icon">🥬</div>
+          <h3>Sabzi & Vegetables</h3>
+          <p>Farm-fresh, daily harvest</p>
+          <span class="cat-count">40+ items</span>
+        </div>
+        <div class="cat-card reveal" data-cat="fruits" style="--cd:.06s">
+          <div class="cat-icon">🥭</div>
+          <h3>Fruits</h3>
+          <p>Seasonal & year-round</p>
+          <span class="cat-count">30+ items</span>
+        </div>
+        <div class="cat-card reveal" data-cat="dal" style="--cd:.12s">
+          <div class="cat-icon">🫘</div>
+          <h3>Dal &amp; Pulses</h3>
+          <p>Whole & split varieties</p>
+          <span class="cat-count">25+ items</span>
+        </div>
+        <div class="cat-card reveal" data-cat="rice" style="--cd:.18s">
+          <div class="cat-icon">🌾</div>
+          <h3>Atta, Rice &amp; Grains</h3>
+          <p>Stone-ground & organic</p>
+          <span class="cat-count">20+ items</span>
+        </div>
+        <div class="cat-card reveal" data-cat="spices" style="--cd:.24s">
+          <div class="cat-icon">🌶️</div>
+          <h3>Masala &amp; Spices</h3>
+          <p>Whole & ground masalas</p>
+          <span class="cat-count">60+ items</span>
+        </div>
+        <div class="cat-card reveal" data-cat="dairy" style="--cd:.30s">
+          <div class="cat-icon">🥛</div>
+          <h3>Dairy &amp; Eggs</h3>
+          <p>Milk, paneer, curd & more</p>
+          <span class="cat-count">15+ items</span>
+        </div>
+        <div class="cat-card reveal" data-cat="snacks" style="--cd:.36s">
+          <div class="cat-icon">🍪</div>
+          <h3>Snacks &amp; Namkeen</h3>
+          <p>Haldirams, Bikaneri &amp; more</p>
+          <span class="cat-count">50+ items</span>
+        </div>
+        <div class="cat-card reveal" data-cat="pickles" style="--cd:.42s">
+          <div class="cat-icon">🫙</div>
+          <h3>Pickles &amp; Condiments</h3>
+          <p>Achaar, chutney & more</p>
+          <span class="cat-count">35+ items</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products" class="section products-section">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Freshly stocked</span>
+          <h2>Our <em>Products</em></h2>
+        </div>
+        <a href="#" class="text-link">View All →</a>
+      </div>
+      <div class="filter-row" id="filterRow">
+        <button class="f-btn active" data-cat="all">All</button>
+        <button class="f-btn" data-cat="vegetables">🥬 Sabzi</button>
+        <button class="f-btn" data-cat="fruits">🥭 Fruits</button>
+        <button class="f-btn" data-cat="dal">🫘 Dal</button>
+        <button class="f-btn" data-cat="rice">🌾 Atta &amp; Rice</button>
+        <button class="f-btn" data-cat="spices">🌶️ Masala</button>
+        <button class="f-btn" data-cat="dairy">🥛 Dairy</button>
+        <button class="f-btn" data-cat="snacks">🍪 Snacks</button>
+        <button class="f-btn" data-cat="pickles">🫙 Pickles</button>
+      </div>
+      <div class="prod-grid" id="prodGrid"></div>
+      <div class="grid-cta">
+        <button class="btn-ghost" id="loadMoreBtn">Load More Products ↓</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEALS -->
+  <section id="deals" class="section deals-section">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Today only</span>
+          <h2>Today's <em>Deals</em></h2>
+        </div>
+        <div class="countdown-wrap">
+          <span class="eyebrow">Ends in</span>
+          <span class="countdown" id="countdown">--:--:--</span>
+        </div>
+      </div>
+      <div class="deals-grid">
+        <div class="deal-card reveal">
+          <div class="deal-badge">Save 25%</div>
+          <div class="deal-emoji">🌶️</div>
+          <h3>Grand Masala Box</h3>
+          <p>10 essential spices — turmeric, jeera, dhaniya, garam masala & more. All hand-ground.</p>
+          <div class="deal-price"><s>₹480</s><strong>₹360</strong></div>
+          <button class="btn-primary deal-btn" data-name="Grand Masala Box" data-price="360" data-emoji="🌶️">Claim Deal</button>
+        </div>
+        <div class="deal-card reveal" style="--cd:.1s">
+          <div class="deal-badge">2 for 1</div>
+          <div class="deal-emoji">🫘</div>
+          <h3>Dal Combo Pack</h3>
+          <p>Masoor + Moong + Toor Dal — 1kg each. Buy 2 get 1 free. Freshly packed.</p>
+          <div class="deal-price"><s>₹270</s><strong>₹180</strong></div>
+          <button class="btn-primary deal-btn" data-name="Dal Combo Pack" data-price="180" data-emoji="🫘">Claim Deal</button>
+        </div>
+        <div class="deal-card reveal" style="--cd:.2s">
+          <div class="deal-badge">Save 30%</div>
+          <div class="deal-emoji">🥬</div>
+          <h3>Weekly Sabzi Box</h3>
+          <p>5 seasonal vegetables sourced every morning from local farms. Approx. 4kg.</p>
+          <div class="deal-price"><s>₹350</s><strong>₹245</strong></div>
+          <button class="btn-primary deal-btn" data-name="Weekly Sabzi Box" data-price="245" data-emoji="🥬">Claim Deal</button>
+        </div>
+        <div class="deal-card reveal" style="--cd:.3s">
+          <div class="deal-badge">Save 15%</div>
+          <div class="deal-emoji">🌾</div>
+          <h3>Atta + Rice Bundle</h3>
+          <p>5kg Chakki Atta + 5kg Basmati Rice. Best combo for the whole family.</p>
+          <div class="deal-price"><s>₹620</s><strong>₹527</strong></div>
+          <button class="btn-primary deal-btn" data-name="Atta + Rice Bundle" data-price="527" data-emoji="🌾">Claim Deal</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMO CODES STRIP -->
+  <section class="promo-strip section-sm">
+    <div class="container">
+      <div class="promo-cards">
+        <div class="promo-card reveal">
+          <span class="pc-icon">🎁</span>
+          <div><h4>FRESH10</h4><p>10% off first order</p></div>
+          <button class="copy-btn" data-code="FRESH10">Copy</button>
+        </div>
+        <div class="promo-card reveal" style="--cd:.1s">
+          <span class="pc-icon">🚚</span>
+          <div><h4>Free Delivery</h4><p>Orders above ₹399</p></div>
+          <span class="auto-tag">Auto-applied</span>
+        </div>
+        <div class="promo-card reveal" style="--cd:.2s">
+          <span class="pc-icon">🌶️</span>
+          <div><h4>SPICE20</h4><p>20% off masalas &amp; spices</p></div>
+          <button class="copy-btn" data-code="SPICE20">Copy</button>
+        </div>
+        <div class="promo-card reveal" style="--cd:.3s">
+          <span class="pc-icon">🌾</span>
+          <div><h4>GRAIN15</h4><p>15% off dal, rice &amp; atta</p></div>
+          <button class="copy-btn" data-code="GRAIN15">Copy</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DELIVERY TRACKING -->
+  <section id="track" class="section tracking-section">
+    <div class="container">
+      <div class="sec-head center">
+        <span class="eyebrow">Real-time updates</span>
+        <h2>Track Your <em>Order</em></h2>
+        <p>Enter your order ID to see live delivery status</p>
+      </div>
+      <div class="track-widget reveal">
+        <div class="track-input-row">
+          <input type="text" id="orderIdInput" placeholder="Enter Order ID (e.g. GB-2024-001)" />
+          <button class="btn-primary" id="trackBtn">Track Now</button>
+        </div>
+        <div class="track-demo" id="trackDemo" style="display:none">
+          <div class="track-order-info">
+            <div class="toi-item"><span>Order ID</span><strong id="tOrderId">—</strong></div>
+            <div class="toi-item"><span>Items</span><strong>Tomatoes, Basmati Rice, Masoor Dal</strong></div>
+            <div class="toi-item"><span>Estimated</span><strong>Within 2 hours</strong></div>
+          </div>
+          <div class="track-steps">
+            <div class="step done" id="step1">
+              <div class="step-icon">✅</div>
+              <div class="step-text"><strong>Order Placed</strong><span>Your order has been confirmed</span></div>
+            </div>
+            <div class="step-line done"></div>
+            <div class="step done" id="step2">
+              <div class="step-icon">📦</div>
+              <div class="step-text"><strong>Packed</strong><span>Fresh items packed carefully</span></div>
+            </div>
+            <div class="step-line active"></div>
+            <div class="step active" id="step3">
+              <div class="step-icon">🛵</div>
+              <div class="step-text"><strong>Out for Delivery</strong><span>On the way to you!</span></div>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" id="step4">
+              <div class="step-icon">🏠</div>
+              <div class="step-text"><strong>Delivered</strong><span>Waiting at your door</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="track-sample">Try demo ID: <button class="sample-id" id="sampleId">GB-2024-001</button></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews" class="section reviews-section">
+    <div class="container">
+      <div class="sec-head center">
+        <span class="eyebrow">What our customers say</span>
+        <h2>Fresh <em>Opinions</em></h2>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card reveal">
+          <div class="review-stars">★★★★★</div>
+          <blockquote>"Sabzi is soo fresh — better than the local mandi! The masalas smell exactly like they should, not the artificial stuff. Very happy customer."</blockquote>
+          <div class="reviewer">
+            <div class="avatar">P</div>
+            <div><strong>Priya Sharma</strong><span>Guwahati · Since 2022</span></div>
+          </div>
+        </div>
+        <div class="review-card reveal" style="--cd:.12s">
+          <div class="review-stars">★★★★★</div>
+          <blockquote>"Delivery in 90 minutes flat! The basmati rice was perfectly long-grain and the dal had no stones. This is now my go-to grocery app."</blockquote>
+          <div class="reviewer">
+            <div class="avatar">R</div>
+            <div><strong>Rahul Das</strong><span>Jorhat · Since 2023</span></div>
+          </div>
+        </div>
+        <div class="review-card reveal" style="--cd:.24s">
+          <div class="review-stars">★★★★☆</div>
+          <blockquote>"Love the weekly sabzi box! Saves so much time. The Kashmiri mirch they stock is outstanding — deep red colour and perfect for cooking."</blockquote>
+          <div class="reviewer">
+            <div class="avatar">M</div>
+            <div><strong>Meena Borah</strong><span>Tezpur · Since 2023</span></div>
+          </div>
+        </div>
+        <div class="review-card reveal" style="--cd:.36s">
+          <div class="review-stars">★★★★★</div>
+          <blockquote>"As an Assamese household, we order our mustard oil and black sesame from here. Authentic taste, great price, and always fresh stock."</blockquote>
+          <div class="reviewer">
+            <div class="avatar">D</div>
+            <div><strong>Dipankar Kalita</strong><span>Nagaon · Since 2021</span></div>
+          </div>
+        </div>
+      </div>
+      <!-- Review Stats -->
+      <div class="review-stats reveal">
+        <div class="rstat"><strong>4.8</strong><span>★★★★★</span><small>Overall Rating</small></div>
+        <div class="rdiv"></div>
+        <div class="rstat"><strong>5,200+</strong><small>Happy Customers</small></div>
+        <div class="rdiv"></div>
+        <div class="rstat"><strong>98%</strong><small>On-time Delivery</small></div>
+        <div class="rdiv"></div>
+        <div class="rstat"><strong>4.9</strong><small>Freshness Score</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="section newsletter-section">
+    <div class="container">
+      <div class="newsletter-inner reveal">
+        <div class="nl-text">
+          <span class="eyebrow">Stay updated</span>
+          <h2>Get <em>Seasonal</em> Deals & Recipes</h2>
+          <p>Weekly newsletter with farm updates, seasonal recipes, exclusive offers and new arrivals. No spam — pure freshness.</p>
+          <ul class="nl-perks">
+            <li>🌾 Weekly farm-to-table recipes</li>
+            <li>🏷️ Exclusive subscriber discounts</li>
+            <li>📦 New arrival alerts</li>
+            <li>🌿 Seasonal produce guide</li>
+          </ul>
+        </div>
+        <div class="nl-form-wrap">
+          <div class="nl-form" id="nlForm">
+            <input type="text" id="nlName" class="nl-input" placeholder="Your name" autocomplete="given-name" />
+            <input type="email" id="nlEmail" class="nl-input" placeholder="Your email address" autocomplete="email" />
+            <input type="tel" id="nlPhone" class="nl-input" placeholder="WhatsApp number (optional)" />
+            <button class="btn-primary" id="nlSubmit">Subscribe for Free →</button>
+          </div>
+          <p class="nl-note">By subscribing you agree to our privacy policy. Unsubscribe anytime.</p>
+          <div class="nl-success" id="nlSuccess" style="display:none">
+            <div class="nl-success-icon">🎉</div>
+            <strong>Welcome to the GreenBasket family!</strong>
+            <p>Check your inbox — your first coupon is on its way.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo footer-logo">
+            <div class="logo-leaf">🌿</div>
+            <span>Green<em>Basket</em></span>
+          </div>
+          <p>Your trusted local grocery store — farm-fresh produce, authentic Indian staples, and everyday essentials delivered to your door.</p>
+          <div class="store-hours">
+            <h5>🕗 Store Hours</h5>
+            <div class="hours-row"><span>Mon – Sat</span><span>7:00 AM – 9:00 PM</span></div>
+            <div class="hours-row"><span>Sunday</span><span>8:00 AM – 7:00 PM</span></div>
+          </div>
+        </div>
+        <div class="footer-links">
+          <div class="fc">
+            <h4>Shop</h4>
+            <a href="#categories">Vegetables & Fruits</a>
+            <a href="#categories">Dal & Pulses</a>
+            <a href="#categories">Atta, Rice & Grains</a>
+            <a href="#categories">Masala & Spices</a>
+          </div>
+          <div class="fc">
+            <h4>Help</h4>
+            <a href="#">Track My Order</a>
+            <a href="#">Returns Policy</a>
+            <a href="#">FAQs</a>
+            <a href="#">Contact Us</a>
+          </div>
+          <div class="fc">
+            <h4>Contact</h4>
+            <a href="tel:+919876543210">📞 +91 98765 43210</a>
+            <a href="mailto:hello@greenbasket.in">✉️ hello@greenbasket.in</a>
+            <p style="font-size:.82rem;margin-top:8px;opacity:.7">📍 Near Fancy Bazar,<br>Guwahati, Assam 781001</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 GreenBasket. Made with 🌿 in Assam, India.</span>
+        <div class="footer-legal">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Accessibility</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WHATSAPP FAB -->
+  <a href="https://wa.me/919876543210" class="wa-fab" target="_blank" rel="noopener" aria-label="WhatsApp Order">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.548 4.103 1.509 5.826L0 24l6.335-1.487A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.808 9.808 0 01-5.001-1.368l-.36-.214-3.73.876.934-3.615-.235-.371A9.818 9.818 0 012.182 12C2.182 6.575 6.575 2.182 12 2.182S21.818 6.575 21.818 12 17.425 21.818 12 21.818z"/></svg>
+    <span>Order on WhatsApp</span>
+  </a>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">
+    <span class="toast-tick">✓</span>
+    <span id="toastMsg">Added to basket!</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

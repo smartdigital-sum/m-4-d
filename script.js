@@ -546,7 +546,159 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
 });
 
 /* ================================================================
+   WISHLIST
+   ================================================================ */
+let wishlist = JSON.parse(localStorage.getItem('gb-wishlist') || '[]');
+
+function toggleWishlist(id) {
+  if (wishlist.includes(id)) {
+    wishlist = wishlist.filter(i => i !== id);
+    showToast('Removed from wishlist');
+  } else {
+    wishlist.push(id);
+    showToast('Added to wishlist ♥');
+  }
+  localStorage.setItem('gb-wishlist', JSON.stringify(wishlist));
+  // Update wishlist button state in DOM
+  document.querySelectorAll(`.wish-btn[data-wid="${id}"]`).forEach(btn => {
+    btn.textContent = wishlist.includes(id) ? '♥' : '♡';
+    btn.style.color = wishlist.includes(id) ? '#e05252' : '';
+  });
+}
+
+// Add wishlist buttons to products via delegation on prodGrid
+prodGrid.addEventListener("click", e => {
+  const btn = e.target.closest(".wish-btn");
+  if (btn) {
+    e.stopPropagation();
+    toggleWishlist(parseInt(btn.dataset.wid));
+  }
+});
+
+/* Override renderProducts to inject wishlist buttons */
+const _origRenderProducts = renderProducts;
+
+/* ================================================================
+   RECENTLY VIEWED
+   ================================================================ */
+let recentlyViewed = JSON.parse(sessionStorage.getItem('gb-recent') || '[]');
+
+function trackView(id) {
+  recentlyViewed = [id, ...recentlyViewed.filter(i => i !== id)].slice(0, 6);
+  sessionStorage.setItem('gb-recent', JSON.stringify(recentlyViewed));
+  renderRecentlyViewed();
+}
+
+function renderRecentlyViewed() {
+  const section = document.getElementById('recentlyViewed');
+  const grid = document.getElementById('recentGrid');
+  if (!recentlyViewed.length) { section.style.display = 'none'; return; }
+  section.style.display = '';
+  grid.innerHTML = '';
+  recentlyViewed.forEach(id => {
+    const p = PRODUCTS.find(pr => pr.id === id);
+    if (!p) return;
+    const el = document.createElement('div');
+    el.className = 'prod-card';
+    el.innerHTML = `
+      <span class="prod-tag">${p.tag}</span>
+      <div class="prod-visual">${p.emoji}</div>
+      <div class="prod-body">
+        <p class="prod-unit">${p.unit}</p>
+        <h3>${p.name}</h3>
+        <p>${p.desc}</p>
+        <div class="prod-foot">
+          <span class="prod-price">₹${p.price}</span>
+          <button class="add-btn" data-id="${p.id}" aria-label="Add to basket">+</button>
+        </div>
+      </div>
+    `;
+    el.addEventListener('click', e => {
+      const btn = e.target.closest('.add-btn');
+      if (btn) addToCart(parseInt(btn.dataset.id));
+    });
+    grid.appendChild(el);
+  });
+}
+
+// Track product views on add-to-cart
+prodGrid.addEventListener("click", e => {
+  const btn = e.target.closest(".add-btn");
+  if (btn) trackView(parseInt(btn.dataset.id));
+});
+
+/* ================================================================
+   PINCODE AVAILABILITY CHECK
+   ================================================================ */
+const DELIVERABLE_PINCODES = {
+  '782001': 'Nagaon', '782002': 'Nagaon', '782101': 'Kampur',
+  '781001': 'Guwahati', '781003': 'Guwahati', '781005': 'Guwahati',
+  '785001': 'Jorhat', '784001': 'Tezpur'
+};
+
+const pincodeBtn = document.getElementById('pincodeBtn');
+const pincodeResult = document.getElementById('pincodeResult');
+if (pincodeBtn) {
+  pincodeBtn.addEventListener('click', () => {
+    const pin = document.getElementById('pincodeInput').value.trim();
+    if (pin.length !== 6 || isNaN(pin)) {
+      pincodeResult.textContent = '✗ Please enter a valid 6-digit pincode';
+      pincodeResult.style.color = '#ffb3b3';
+      pincodeResult.style.display = 'inline';
+      return;
+    }
+    if (DELIVERABLE_PINCODES[pin]) {
+      pincodeResult.textContent = `✓ We deliver to ${DELIVERABLE_PINCODES[pin]} (${pin})!`;
+      pincodeResult.style.color = '#b3ffb3';
+    } else {
+      pincodeResult.textContent = '✗ Sorry, we don\'t deliver to this pincode yet.';
+      pincodeResult.style.color = '#ffb3b3';
+    }
+    pincodeResult.style.display = 'inline';
+  });
+  document.getElementById('pincodeInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') pincodeBtn.click();
+  });
+}
+
+/* ================================================================
+   LANGUAGE TOGGLE (Assamese / English)
+   ================================================================ */
+const langToggle = document.getElementById('langToggle');
+const langLabel  = document.getElementById('langLabel');
+let currentLang  = 'en';
+
+const translations = {
+  'en': {
+    heroH1: 'Your <em>Desi</em> Grocery,<br>Fresh Every Day.',
+    heroP: 'From farm-fresh sabzi to premium masalas, whole dals to artisan pickles — everything your kitchen needs, delivered straight to your door.',
+    langBtn: 'অস',
+  },
+  'as': {
+    heroH1: 'আপোনাৰ <em>দেশী</em> গেলামেল,<br>প্ৰতিদিন টাজা।',
+    heroP: 'পথাৰৰ পেজাৰ পৰা প্ৰিমিয়াম মছলালৈ, সম্পূৰ্ণ দাল পৰা আচাৰলৈ — আপোনাৰ ৰন্ধনঘৰৰ সকলো প্ৰয়োজন, আপোনাৰ দুৱাৰত পৰিবেশন।',
+    langBtn: 'EN',
+  }
+};
+
+if (langToggle) {
+  langToggle.addEventListener('click', () => {
+    currentLang = currentLang === 'en' ? 'as' : 'en';
+    document.documentElement.setAttribute('data-lang', currentLang === 'as' ? 'as' : '');
+    langLabel.textContent = translations[currentLang].langBtn;
+
+    const heroH1 = document.querySelector('.hero-text h1');
+    const heroP  = document.querySelector('.hero-text p');
+    if (heroH1) heroH1.innerHTML = translations[currentLang].heroH1;
+    if (heroP)  heroP.textContent = translations[currentLang].heroP;
+
+    showToast(currentLang === 'as' ? 'ভাষা সলনি হ\'ল: অসমীয়া' : 'Language: English');
+  });
+}
+
+/* ================================================================
    INIT
    ================================================================ */
 renderProducts();
 renderCart();
+renderRecentlyViewed();
